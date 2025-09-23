@@ -1,6 +1,4 @@
-import { FileInformation } from '~/components/fit-file/FileInformation';
 import { FileUpload } from '~/components/fit-file/FileUpload';
-import { FileValidation } from '~/components/fit-file/FileValidation';
 import { LapDetails } from '~/components/fit-file/LapDetails';
 import { LengthDetails } from '~/components/fit-file/LengthDetails';
 import { ParsingErrors } from '~/components/fit-file/ParsingErrors';
@@ -34,14 +32,21 @@ export default function Home() {
           onProcess={processFitFile}
           selectedFile={file}
           isProcessing={isProcessing}
+          fileInfo={
+            result
+              ? {
+                  fileIdMesgs: result.messages.fileIdMesgs,
+                  isFIT: result.isFIT,
+                  checkIntegrity: result.checkIntegrity,
+                }
+              : undefined
+          }
         />
 
         {error && <ErrorDisplay error={error} />}
 
         {result && (
           <div className='space-y-6'>
-            <FileValidation isFIT={result.isFIT} checkIntegrity={result.checkIntegrity} />
-            <FileInformation fileIdMesgs={result.messages.fileIdMesgs} />
             <SessionSummary sessionMesgs={result.messages.sessionMesgs} />
             <LapDetails lapMesgs={result.messages.lapMesgs} />
             <LengthDetails lengthMesgs={result.messages.lengthMesgs} />
